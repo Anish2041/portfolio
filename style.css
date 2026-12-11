@@ -236,7 +236,7 @@
     margin-top:0.2rem;
     letter-spacing:0.04em;
   }
-  @keyframes 
+  @keyframes
   fadeUp
   {
     from
@@ -727,4 +727,35 @@ footer span {
     .projects-grid {
         grid-template-columns: 1fr;
     }
+}
+#home { position: relative; }
+.photo-3d {
+  position: absolute;
+  right: 8%;
+  top: 80px;
+  perspective: 800px;
+}
+.photo-3d img {
+  display: block;
+  width: 360px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid rgba(108,99,255,.4);
+  box-shadow: 0 20px 60px rgba(108,99,255,.35);
+  transition: transform .15s ease-out;
+}
+@media (max-width: 900px) {
+  .photo-3d { position: static; width: fit-content; margin: 30px auto; }
+  .photo-3d img { width: 260px; }
+}
+.photo-3d {
+  translate: -60px 90px;   /* left/right, up/down */
+}
+.photo-3d img {
+  width: 360px;         /* size */
+}
+@media (max-width: 900px) {
+  .photo-3d { translate: none; }
+  .photo-3d img { width: 260px; }
 }

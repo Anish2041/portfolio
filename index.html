@@ -6,7 +6,6 @@
 <title>Portfolio — Anish Bankar</title>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -62,6 +61,9 @@
       </div>
     </div>
   </div>
+  <div class="photo-3d">
+<img src="me.jpeg" alt="Anish Bankar">
+</div>
 </section>
 
 <section id="about">
@@ -100,8 +102,8 @@
       <div class="skill-chip"><span class="skill-icon" style="background:rgba(0,188,212,0.12);color:#00bcd4;">DB</span>SQL Basics</div>
       <div class="skill-chip"><span class="skill-icon" style="background:rgba(255,101,132,0.12);color:#ff6584;">OO</span>OOP Concepts</div>
       <div class="skill-chip"><span class="skill-icon" style="background:rgba(108,99,255,0.15);color:#a89cff;">SF</span>Salesforce Admin</div>
-      <div class="skill-chip"><span class="skill-icon" style="background:rgba(0,188,212,0.12);color:#00bcd4;">DB</span>SQL Basics</div>
-      <div class="skill-chip"><span class="skill-icon" style="background:rgba(255,101,132,0.12);color:#ff6584;">OO</span>OOP Concepts</div>
+      <div class="skill-chip"><span class="skill-icon" style="background:rgba(0,188,212,0.12);color:#00bcd4;">SD</span>Salesforce Devloper</div>
+      <div class="skill-chip"><span class="skill-icon" style="background:rgba(255,101,132,0.12);color:#ff6584;">A</span>Apex</div>
       <div class="skill-chip"><span class="skill-icon" style="background:rgba(100,200,100,0.12);color:#64c864;">&#8857;</span>Responsive Design</div>
     </div>
   </div>
@@ -160,7 +162,7 @@
         <!-- <a href="#" class="project-link">&rarr;</a> -->
       </div>
     </div>
-           <a href="#" class="project-link">Live Demo &rarr;</a>
+
       </div>
     </div>
 
@@ -178,7 +180,7 @@
         </div>
       </div>
       <div class="project-footer">
-        <span style="font-size:0.78rem;color:var(--muted);">Expected: Mid 2026</span>
+        <span style="font-size:0.78rem;color:var(--muted);">Expected: Mid 2027</span>
         <span class="project-link" style="color:var(--muted);cursor:default;">In Progress&hellip;</span>
       </div>
     </div>
@@ -239,11 +241,8 @@
         <a href="tel:+918554886706" class="contact-item">
           <span class="contact-icon">&#9990;</span>+91 8554886706
         </a>
-        <a href="https://drive.google.com/file/d/1-_Y2yNeEho61ybdb1BSW1k6q6wSunQtb/view?usp=sharing" target="_blank" class="contact-item">
-        <span class="contact-icon">&#128196;</span>My Resume
-        </a>
-        <a href="https://www.linkedin.com/in/anish-bankar" class="contact-item">
-          <span class="contact-icon">in</span>www.linkedin.com/in/anish-bankar
+        <a href="https://drive.google.com/file/d/1bpDXQ5HVuKn7feo6btc3zJnOW4Ac26jY/view?usp=sharing" target="_blank" class="contact-item">
+        <span class="contact-icon">&#128196;</span>Resume
         </a>
         <a href="https://github.com/Anish2041" class="contact-item">
           <span class="contact-icon">git</span>https://github.com/Anish2041
@@ -339,6 +338,15 @@
     sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
     navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : ''; });
   });
+  const box = document.querySelector('.photo-3d');
+const img = box.querySelector('img');
+box.addEventListener('pointermove', e => {
+  const r = box.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  img.style.transform = `rotateY(${x * 25}deg) rotateX(${-y * 25}deg) scale(1.04)`;
+});
+box.addEventListener('pointerleave', () => img.style.transform = '');
 </script>
 </body>
 </html>
